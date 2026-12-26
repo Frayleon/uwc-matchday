@@ -5,13 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UWC Matchday Generator</title>
   <style>
-    @font-face {
-      font-family: 'UWCCustom';
-      src: url('customfont.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-    }
-
     body {
       background: #0e0b14;
       color: #fff;
@@ -103,47 +96,56 @@
       ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 3;
 
-      // Club 1 (Uses customfont.ttf)
-      ctx.font = '46px "UWCCustom", "Segoe UI", Arial, sans-serif';
+      // Club 1 (Uses customfont.ttf, centered vertically with the gold bars)
+      ctx.font = 'bold 54px UWCCustom, "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'right';
-      ctx.fillText(document.getElementById('club1').value.toUpperCase(), 870, 565);
+      ctx.fillText(document.getElementById('club1').value.toUpperCase(), 870, 588);
 
       // Center VS / Score (Uses customfont.ttf)
-      ctx.font = '34px "UWCCustom", "Segoe UI", Arial, sans-serif';
+      ctx.font = 'bold 36px UWCCustom, "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#D4AF37';
       ctx.textAlign = 'center';
-      ctx.fillText(document.getElementById('centerText').value.toUpperCase(), 960, 565);
+      ctx.fillText(document.getElementById('centerText').value.toUpperCase(), 960, 588);
 
       // Club 2 (Uses customfont.ttf)
-      ctx.font = '46px "UWCCustom", "Segoe UI", Arial, sans-serif';
+      ctx.font = 'bold 54px UWCCustom, "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'left';
-      ctx.fillText(document.getElementById('club2').value.toUpperCase(), 1050, 565);
+      ctx.fillText(document.getElementById('club2').value.toUpperCase(), 1050, 588);
 
       // Bottom Row: Date | Time | Stadium (Stays clean Segoe UI)
       ctx.font = '600 30px "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#FFFFFF';
 
       ctx.textAlign = 'right';
-      ctx.fillText(document.getElementById('dateText').value.toUpperCase(), 835, 668);
+      ctx.fillText(document.getElementById('dateText').value.toUpperCase(), 835, 672);
 
       ctx.textAlign = 'center';
-      ctx.fillText(document.getElementById('timeText').value.toUpperCase(), 960, 668);
+      ctx.fillText(document.getElementById('timeText').value.toUpperCase(), 960, 672);
 
       ctx.textAlign = 'left';
-      ctx.fillText(document.getElementById('stadium').value.toUpperCase(), 1085, 660);
+      ctx.fillText(document.getElementById('stadium').value.toUpperCase(), 1085, 662);
 
       // City, State subtext (Stays clean Segoe UI)
       ctx.font = '700 18px "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#E0E0E0';
       ctx.textAlign = 'center';
-      ctx.fillText(document.getElementById('locationText').value.toUpperCase(), 1175, 688);
+      ctx.fillText(document.getElementById('locationText').value.toUpperCase(), 1175, 692);
     }
 
-    bg.onload = () => {
-      document.fonts.ready.then(draw);
-    };
+    async function init() {
+      try {
+        const font = new FontFace('UWCCustom', 'url(customfont.ttf?v=2)');
+        const loadedFont = await font.load();
+        document.fonts.add(loadedFont);
+      } catch (e) {
+        console.warn('Custom font failed to load, check filename:', e);
+      }
+      draw();
+    }
+
+    bg.onload = init;
     inputs.forEach(id => document.getElementById(id).addEventListener('input', draw));
 
     document.getElementById('downloadBtn').addEventListener('click', () => {
