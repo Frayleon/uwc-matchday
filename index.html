@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UWC Matchday Generator</title>
+  <style>
+    body {
+      background: #0e0b14;
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      gap: 20px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 960px;
+      background: #191424;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #d4af3744;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 12px;
+      color: #cbbbe0;
+      gap: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    input {
+      background: #0e0b14;
+      border: 1px solid #3c2d56;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      grid-column: 1 / -1;
+      background: #d4af37;
+      color: #0e0b14;
+      font-weight: 800;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button:hover { background: #e5c34b; }
+    canvas {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 10px;
+      border: 1px solid #3c2d56;
+    }
+  </style>
+</head>
+<body>
+  <h2>UWC Matchday Graphic Generator</h2>
+
+  <div class="controls">
+    <label>Club 1 <input id="club1" value="CLUB 1" /></label>
+    <label>Center (VS or Score) <input id="centerText" value="VS" /></label>
+    <label>Club 2 <input id="club2" value="CLUB 2" /></label>
+    <label>Date <input id="dateText" value="JAN 1 2027" /></label>
+    <label>Time <input id="timeText" value="20:00 ET" /></label>
+    <label>Stadium <input id="stadium" value="HI STADIUM" /></label>
+    <label>City, State <input id="locationText" value="CITY, STATE" /></label>
+    <button id="downloadBtn">Download 1080p PNG</button>
+  </div>
+
+  <canvas id="canvas" width="1920" height="1080"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const bg = new Image();
+    bg.src = 'template.png';
+
+    const inputs = ['club1', 'centerText', 'club2', 'dateText', 'timeText', 'stadium', 'locationText'];
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bg, 0, 0, 1920, 1080);
+
+      ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 3;
+
+      // Club 1 (Right-aligned to left divider)
+      ctx.font = '800 46px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'right';
+      ctx.fillText(document.getElementById('club1').value.toUpperCase(), 870, 565);
+
+      // Center VS / Score
+      ctx.font = '800 34px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#D4AF37';
+      ctx.textAlign = 'center';
+      ctx.fillText(document.getElementById('centerText').value.toUpperCase(), 960, 565);
+
+      // Club 2 (Left-aligned to right divider)
+      ctx.font = '800 46px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'left';
+      ctx.fillText(document.getElementById('club2').value.toUpperCase(), 1050, 565);
+
+      // Bottom Row: Date | Time | Stadium
+      ctx.font = '600 30px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#FFFFFF';
+
+      ctx.textAlign = 'right';
+      ctx.fillText(document.getElementById('dateText').value.toUpperCase(), 835, 668);
+
+      ctx.textAlign = 'center';
+      ctx.fillText(document.getElementById('timeText').value.toUpperCase(), 960, 668);
+
+      ctx.textAlign = 'left';
+      ctx.fillText(document.getElementById('stadium').value.toUpperCase(), 1085, 660);
+
+      // City, State subtext
+      ctx.font = '700 18px "Segoe UI", Arial, sans-serif';
+      ctx.fillStyle = '#E0E0E0';
+      ctx.textAlign = 'center';
+      ctx.fillText(document.getElementById('locationText').value.toUpperCase(), 1175, 688);
+    }
+
+    bg.onload = draw;
+    inputs.forEach(id => document.getElementById(id).addEventListener('input', draw));
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = 'uwc-matchday.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  </script>
+</body>
+</html>
