@@ -96,43 +96,48 @@
       ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 3;
 
-      // Club 1 (Uses customfont.ttf, centered vertically with the gold bars)
+      // Club 1 (Lowered +8px more to hit exact midpoint of top gold bars)
       ctx.font = 'bold 54px UWCCustom, "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'right';
-      ctx.fillText(document.getElementById('club1').value.toUpperCase(), 870, 588);
+      ctx.fillText(document.getElementById('club1').value.toUpperCase(), 870, 600, 800);
 
-      // Center VS / Score (Uses customfont.ttf)
+      // Center VS / Score
       ctx.font = 'bold 36px UWCCustom, "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#D4AF37';
       ctx.textAlign = 'center';
-      ctx.fillText(document.getElementById('centerText').value.toUpperCase(), 960, 588);
+      ctx.fillText(document.getElementById('centerText').value.toUpperCase(), 955, 600, 140);
 
-      // Club 2 (Uses customfont.ttf)
+      // Club 2
       ctx.font = 'bold 54px UWCCustom, "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'left';
-      ctx.fillText(document.getElementById('club2').value.toUpperCase(), 1050, 588);
+      ctx.fillText(document.getElementById('club2').value.toUpperCase(), 1050, 600, 800);
 
-      // Bottom Row: Date | Time | Stadium (Stays clean Segoe UI)
+      // Bottom Row: Date | Time | Stadium (Lowered +12px to center inside bottom gold bars)
       ctx.font = '600 30px "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#FFFFFF';
 
       ctx.textAlign = 'right';
-      ctx.fillText(document.getElementById('dateText').value.toUpperCase(), 835, 672);
+      ctx.fillText(document.getElementById('dateText').value.toUpperCase(), 835, 698);
 
       ctx.textAlign = 'center';
-      ctx.fillText(document.getElementById('timeText').value.toUpperCase(), 960, 672);
+      ctx.fillText(document.getElementById('timeText').value.toUpperCase(), 950, 698);
 
+      const stadiumText = document.getElementById('stadium').value.toUpperCase();
       ctx.textAlign = 'left';
-      ctx.fillText(document.getElementById('stadium').value.toUpperCase(), 1085, 662);
+      ctx.fillText(stadiumText, 1085, 688);
 
-      // City, State subtext (Stays clean Segoe UI)
+      // City, State subtext
+      const stadiumWidth = ctx.measureText(stadiumText).width;
       ctx.font = '700 18px "Segoe UI", Arial, sans-serif';
       ctx.fillStyle = '#E0E0E0';
       ctx.textAlign = 'center';
-      ctx.fillText(document.getElementById('locationText').value.toUpperCase(), 1175, 692);
+      ctx.fillText(document.getElementById('locationText').value.toUpperCase(), 1085 + (stadiumWidth / 2), 718);
     }
+
+
+
 
     async function init() {
       try {
